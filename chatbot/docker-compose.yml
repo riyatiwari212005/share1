@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+
+  # ── Self-hosted LLM (vLLM, OpenAI-compatible API) ─────────────────────────
+  vllm:
+    image: vllm/vllm-openai:latest
+    command: >
+      --model Qwen/Qwen2.5-3B-Instruct
+      --max-model-len 4096
+      --dtype float16
+      --trust-remote-code
+    ports:
+      - "8080:8000"
+    volumes:
+      - model_cache:/root/.cache/huggingface
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 180s
+    restart: unless-stopped
+
+  # ── Chatbot API + UI ───────────────────────────────────────────────────────
+  chatbot:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - VLLM_BASE_URL=http://vllm:8000/v1
+      - MODEL_NAME=Qwen/Qwen2.5-3B-Instruct
+      - EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
+    volumes:
+      - chroma_data:/app/chroma_db
+    depends_on:
+      vllm:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
+  model_cache:

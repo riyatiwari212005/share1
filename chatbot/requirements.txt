@@ -1,0 +1,18 @@
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-dotenv>=1.0.0
+
+# LangChain ecosystem (no external LLM API)
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-huggingface>=0.0.3
+langchain-chroma>=0.1.2
+
+# Local embeddings (sentence-transformers, runs fully on-prem)
+sentence-transformers>=2.7.0
+
+# OpenAI-compatible client — used to call the self-hosted vLLM server
+openai>=1.30.0
+
+# Chroma vector DB (embedded)
+chromadb>=0.5.0

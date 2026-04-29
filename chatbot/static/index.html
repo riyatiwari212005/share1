@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="chat-wrapper">
+        <header class="chat-header">
+            <span class="dot" id="statusDot"></span>
+            <h1>AI Assistant</h1>
+            <p class="subtitle">vLLM · LangChain · ChromaDB</p>
+            <button id="exportBtn" class="icon-btn" title="Export chat as JSON">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                </svg>
+            </button>
+            <button id="clearBtn" class="icon-btn" title="Clear history">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                </svg>
+            </button>
+        </header>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div id="suggestionChips" class="suggestion-chips" style="display:none"></div>
+
+        <div class="chat-input-area">
+            <div class="input-wrapper">
+                <textarea id="userInput" placeholder="Type a message… (Enter to send, Shift+Enter for newline)" rows="1"
+                    autofocus></textarea>
+                <span class="char-count" id="charCount">0 / 2000</span>
+            </div>
+            <button id="sendBtn" aria-label="Send">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
